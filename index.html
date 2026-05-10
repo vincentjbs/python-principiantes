@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Python para Principiantes — Guía Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Sora:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0d0f1a;
+  --bg2:#10132000;
+  --surface:#13172a;
+  --surface2:#1a1f38;
+  --border:#1f2745;
+  --border2:#2a3360;
+
+  --yellow:#f5c518;
+  --yellow-dim:#7a6210;
+  --yellow-glow:rgba(245,197,24,0.12);
+
+  --blue:#4f8ef7;
+  --blue-dim:#1e3a7a;
+  --blue-glow:rgba(79,142,247,0.1);
+
+  --cyan:#2de2e6;
+  --cyan-dim:#0d6e72;
+
+  --pink:#ff4ecd;
+  --pink-dim:#6b1f56;
+
+  --green:#0aff6e;
+  --green-dim:#054d24;
+
+  --orange:#ff8c42;
+  --orange-dim:#6b3a1a;
+
+  --text:#c5cef0;
+  --muted:#4a5580;
+  --white:#eef2ff;
+
+  --r:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Sora',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ─── ANIMATED BG DOTS ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle, #1f2745 1px, transparent 1px);
+  background-size:32px 32px;
+  opacity:.4;
+  pointer-events:none;
+  z-index:0;
+}
+
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 28px 100px;}
+
+/* ─── HERO ─── */
+.hero{
+  padding:80px 0 60px;
+  text-align:center;
+  position:relative;
+}
+.hero-orb{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-60%);
+  width:700px;height:400px;
+  background:radial-gradient(ellipse, rgba(79,142,247,.09) 0%, rgba(245,197,24,.05) 50%, transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Fira Code',monospace;font-size:11px;letter-spacing:3px;
+  color:var(--yellow);border:1px solid var(--yellow-dim);
+  padding:5px 16px;border-radius:100px;margin-bottom:24px;
+  animation:fadeDown .5s ease both;
+}
+.hero-eyebrow::before{content:'●';font-size:7px;animation:pulse 2s infinite;}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  font-weight:900;color:var(--white);
+  letter-spacing:-2px;line-height:1.05;
+  animation:fadeDown .6s .1s ease both;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  margin-top:20px;
+  font-size:1rem;color:var(--muted);max-width:560px;margin-inline:auto;
+  line-height:1.7;
+  animation:fadeDown .6s .2s ease both;
+}
+.hero-path{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:8px;margin-top:32px;
+  animation:fadeDown .6s .3s ease both;
+}
+.path-node{
+  font-family:'Fira Code',monospace;font-size:10px;letter-spacing:1px;
+  padding:5px 12px;border-radius:100px;border:1px solid;
+  white-space:nowrap;
+}
+.pn-y{color:var(--yellow);border-color:var(--yellow-dim);background:var(--yellow-glow);}
+.pn-b{color:var(--blue);border-color:var(--blue-dim);background:var(--blue-glow);}
+.pn-c{color:var(--cyan);border-color:var(--cyan-dim);background:rgba(45,226,230,.07);}
+.pn-g{color:var(--green);border-color:var(--green-dim);background:rgba(10,255,110,.06);}
+.pn-p{color:var(--pink);border-color:var(--pink-dim);background:rgba(255,78,205,.06);}
+.pn-o{color:var(--orange);border-color:var(--orange-dim);background:rgba(255,140,66,.07);}
+.path-arrow{color:var(--muted);font-size:.7rem;}
+
+/* ─── SECTION HEADER ─── */
+.sec-header{
+  display:flex;align-items:flex-end;gap:16px;
+  margin:64px 0 28px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.sec-num{
+  font-family:'Fira Code',monospace;
+  font-size:3rem;font-weight:600;
+  line-height:1;
+  opacity:.13;color:var(--white);
+  flex-shrink:0;
+}
+.sec-info{}
+.sec-tag{
+  font-family:'Fira Code',monospace;font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:4px;
+}
+.sec-title{font-size:1.4rem;font-weight:700;color:var(--white);}
+
+/* ─── CARD GRID ─── */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+
+/* ─── BASE CARD ─── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:20px 22px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);}
+.card-accent{position:absolute;top:0;left:0;right:0;height:2px;}
+.card-glyph{
+  font-size:1.8rem;margin-bottom:10px;
+  display:block;
+}
+.card-title{
+  font-size:.9rem;font-weight:700;color:var(--white);
+  margin-bottom:6px;
+}
+.card-body{
+  font-size:.8rem;line-height:1.65;color:var(--text);opacity:.8;
+}
+
+/* ─── CODE SNIPPET ─── */
+pre,code{font-family:'Fira Code',monospace;}
+.snippet{
+  margin-top:12px;
+  background:#080b18;
+  border:1px solid var(--border);
+  border-left:3px solid;
+  border-radius:4px;
+  padding:12px 16px;
+  font-size:.75rem;
+  line-height:1.8;
+  overflow-x:auto;
+}
+.kw {color:#c792ea;}
+.fn {color:#82aaff;}
+.st {color:#c3e88d;}
+.nm {color:#f78c6c;}
+.cm {color:#546e7a;font-style:italic;}
+.op {color:#89ddff;}
+.bi {color:var(--cyan);}
+
+/* ─── TIPO TABLE ─── */
+.type-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px;}
+.type-table th{
+  font-family:'Fira Code',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--muted);text-align:left;
+  padding:7px 12px;border-bottom:1px solid var(--border);
+}
+.type-table td{padding:9px 12px;border-bottom:1px solid rgba(31,39,69,.5);}
+.type-table tr:last-child td{border:none;}
+.type-table tr:hover td{background:rgba(79,142,247,.04);}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:3px;
+  font-family:'Fira Code',monospace;font-size:10px;font-weight:500;
+}
+.b-y{background:var(--yellow-glow);color:var(--yellow);border:1px solid var(--yellow-dim);}
+.b-b{background:var(--blue-glow);color:var(--blue);border:1px solid var(--blue-dim);}
+.b-c{background:rgba(45,226,230,.07);color:var(--cyan);border:1px solid var(--cyan-dim);}
+.b-g{background:rgba(10,255,110,.06);color:var(--green);border:1px solid var(--green-dim);}
+.b-p{background:rgba(255,78,205,.06);color:var(--pink);border:1px solid var(--pink-dim);}
+.b-o{background:rgba(255,140,66,.07);color:var(--orange);border:1px solid var(--orange-dim);}
+
+/* ─── NODO CONECTOR ─── */
+.node-row{
+  display:flex;align-items:stretch;gap:0;
+  margin:10px 0;
+}
+.node-box{
+  flex:1;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 16px;
+  font-size:.8rem;
+}
+.node-connector{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 6px;color:var(--muted);font-size:.7rem;
+  flex-shrink:0;
+}
+
+/* ─── WIDE SNIPPET CARD ─── */
+.wide-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px 26px;
+  margin-bottom:16px;
+}
+.wide-card-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.wide-card-icon{font-size:1.4rem;}
+.wide-card-title{font-size:.95rem;font-weight:700;color:var(--white);}
+.wide-card-sub{font-size:.75rem;color:var(--muted);margin-top:2px;}
+
+/* ─── FLOW STRIP ─── */
+.flow{
+  display:flex;align-items:center;
+  gap:0;margin-top:14px;flex-wrap:wrap;
+}
+.flow-step{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:4px;padding:8px 14px;
+  font-size:.78rem;font-family:'Fira Code',monospace;
+  color:var(--text);white-space:nowrap;
+}
+.flow-arrow{
+  padding:0 8px;color:var(--muted);font-size:.75rem;
+  flex-shrink:0;
+}
+
+/* ─── GIT SECTION ─── */
+.git-card{
+  background:linear-gradient(135deg,#0f1628,#1a1430);
+  border:1px solid #2a2060;
+  border-radius:var(--r);
+  padding:24px 26px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.git-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,78,205,.07) 0%,transparent 70%);
+}
+.git-step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;
+  background:rgba(255,78,205,.12);border:1px solid var(--pink-dim);
+  border-radius:50%;
+  font-family:'Fira Code',monospace;font-size:.7rem;color:var(--pink);
+  margin-bottom:10px;flex-shrink:0;
+}
+.git-title{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:6px;}
+.git-desc{font-size:.8rem;color:var(--text);opacity:.8;margin-bottom:0;line-height:1.6;}
+.git-snippet{
+  margin-top:12px;
+  background:#07080f;
+  border:1px solid #1a1940;
+  border-left:3px solid var(--pink-dim);
+  border-radius:4px;
+  padding:12px 16px;
+  font-size:.75rem;
+  line-height:1.85;
+  overflow-x:auto;
+}
+.gcm{color:#6b7db3;font-style:italic;}
+.gcmd{color:var(--cyan);}
+.garg{color:var(--yellow);}
+.gstr{color:#a8d8a8;}
+.gflag{color:var(--orange);}
+
+/* ─── TIP BOX ─── */
+.tip{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:10px 14px;border-radius:4px;
+  font-size:.78rem;line-height:1.6;margin-top:10px;
+}
+.tip-y{background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.2);color:var(--yellow);}
+.tip-b{background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.2);color:var(--blue);}
+.tip-g{background:rgba(10,255,110,.05);border:1px solid rgba(10,255,110,.15);color:var(--green);}
+.tip-p{background:rgba(255,78,205,.06);border:1px solid rgba(255,78,205,.2);color:var(--pink);}
+.tip-icon{flex-shrink:0;font-size:1rem;line-height:1.5;}
+
+/* ─── ROADMAP FINAL ─── */
+.roadmap{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+.rm-node{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:16px;
+  text-align:center;
+  position:relative;
+}
+.rm-node::after{
+  content:attr(data-step);
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  font-family:'Fira Code',monospace;font-size:9px;letter-spacing:1px;
+  padding:2px 8px;border-radius:100px;
+  background:var(--bg);border:1px solid var(--border2);
+  color:var(--muted);
+}
+.rm-icon{font-size:1.6rem;margin-bottom:8px;}
+.rm-label{font-size:.8rem;font-weight:600;color:var(--white);}
+.rm-sub{font-size:.72rem;color:var(--muted);margin-top:3px;}
+
+/* ─── COLOR VARIANTS ─── */
+.acc-y .card-accent{background:linear-gradient(90deg,var(--yellow),transparent);}
+.acc-y:hover{border-color:var(--yellow-dim);box-shadow:0 0 20px rgba(245,197,24,.08);}
+.acc-b .card-accent{background:linear-gradient(90deg,var(--blue),transparent);}
+.acc-b:hover{border-color:var(--blue-dim);box-shadow:0 0 20px rgba(79,142,247,.1);}
+.acc-c .card-accent{background:linear-gradient(90deg,var(--cyan),transparent);}
+.acc-c:hover{border-color:var(--cyan-dim);box-shadow:0 0 20px rgba(45,226,230,.08);}
+.acc-g .card-accent{background:linear-gradient(90deg,var(--green),transparent);}
+.acc-g:hover{border-color:var(--green-dim);box-shadow:0 0 20px rgba(10,255,110,.07);}
+.acc-p .card-accent{background:linear-gradient(90deg,var(--pink),transparent);}
+.acc-p:hover{border-color:var(--pink-dim);box-shadow:0 0 20px rgba(255,78,205,.08);}
+.acc-o .card-accent{background:linear-gradient(90deg,var(--orange),transparent);}
+.acc-o:hover{border-color:var(--orange-dim);box-shadow:0 0 20px rgba(255,140,66,.08);}
+
+/* ─── DIVIDER ─── */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  margin:48px 0;
+}
+
+/* ─── FOOTER ─── */
+.footer{
+  text-align:center;
+  font-family:'Fira Code',monospace;font-size:10px;
+  letter-spacing:1.5px;color:var(--muted);
+  padding-top:48px;
+  border-top:1px solid var(--border);
+}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes pulse{
+  0%,100%{opacity:1;}50%{opacity:.3;}
+}
+
+/* ─── REVEAL ON SCROLL (JS-free, delay trick) ─── */
+.fade-in{animation:fadeUp .65s ease both;}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}
+.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .hero h1{letter-spacing:-1px;}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+  .roadmap{grid-template-columns:repeat(2,1fr);}
+  .flow{gap:4px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-eyebrow">🐍 RUTA DE APRENDIZAJE</div>
+  <h1>Python para<br><em>Principiantes</em></h1>
+  <p class="hero-desc">Desde instalar Python hasta publicar tu primer proyecto en GitHub. Una guía completa, visual y práctica.</p>
+  <div class="hero-path">
+    <span class="path-node pn-y">01 · Instalación</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-b">02 · Fundamentos</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-c">03 · Tipos de datos</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-g">04 · Control de flujo</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-o">05 · Funciones</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-p">06 · Módulos</span>
+    <span class="path-arrow">→</span>
+    <span class="path-node pn-y" style="background:rgba(255,78,205,.06);color:#ff4ecd;border-color:#6b1f56;">07 · GitHub</span>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     01 · INSTALACIÓN Y ENTORNO
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">01</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--yellow)">// PRIMERO LO PRIMERO</div>
+      <div class="sec-title">Instalación y entorno de desarrollo</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card acc-y fade-in d1">
+      <div class="card-accent"></div>
+      <span class="card-glyph">⬇️</span>
+      <div class="card-title">Instalar Python</div>
+      <div class="card-body">
+        Descarga desde <strong style="color:var(--yellow)">python.org/downloads</strong>.<br>
+        Versión recomendada: <code style="color:var(--yellow)">3.12+</code><br><br>
+        En Windows: marca ✅ <em>"Add Python to PATH"</em> durante la instalación.
+      </div>
+      <pre class="snippet" style="border-left-color:var(--yellow-dim)">
+<span class="cm"># Verificar instalación</span>
+<span class="fn">python</span> <span class="op">--version</span>
+<span class="cm"># Salida esperada:</span>
+<span class="st">Python 3.12.x</span></pre>
+    </div>
+
+    <div class="card acc-b fade-in d2">
+      <div class="card-accent"></div>
+      <span class="card-glyph">📦</span>
+      <div class="card-title">pip — Gestor de paquetes</div>
+      <div class="card-body">
+        <code style="color:var(--blue)">pip</code> instala librerías de terceros desde PyPI. Viene incluido con Python 3.4+.
+      </div>
+      <pre class="snippet" style="border-left-color:var(--blue-dim)">
+<span class="cm"># Verificar pip</span>
+<span class="fn">pip</span> <span class="op">--version</span>
+
+<span class="cm"># Instalar una librería</span>
+<span class="fn">pip install</span> <span class="st">requests</span>
+
+<span class="cm"># Listar instaladas</span>
+<span class="fn">pip list</span></pre>
+    </div>
+
+    <div class="card acc-c fade-in d3">
+      <div class="card-accent"></div>
+      <span class="card-glyph">🧪</span>
+      <div class="card-title">Entorno virtual (venv)</div>
+      <div class="card-body">
+        Aísla las dependencias de cada proyecto. Buena práctica esencial desde el inicio.
+      </div>
+      <pre class="snippet" style="border-left-color:var(--cyan-dim)">
+<span class="cm"># Crear entorno virtual</span>
+<span class="fn">python</span> <span class="op">-m</span> venv .venv
+
+<span class="cm"># Activar (Linux/Mac)</span>
+<span class="fn">source</span> .venv/bin/activate
+
+<span class="cm"># Activar (Windows)</span>
+<span class="fn">.venv\Scripts\activate</span>
+
+<span class="cm"># Desactivar</span>
+<span class="fn">deactivate</span></pre>
+    </div>
+
+    <div class="card acc-g fade-in d4">
+      <div class="card-accent"></div>
+      <span class="card-glyph">✏️</span>
+      <div class="card-title">Editores recomendados</div>
+      <div class="card-body">
+        <strong style="color:var(--green)">VS Code</strong> — gratis, ligero, extensión Python oficial.<br><br>
+        <strong style="color:var(--cyan)">PyCharm Community</strong> — IDE especializado, gratis.<br><br>
+        <strong style="color:var(--yellow)">Jupyter Notebook</strong> — ideal para datos y experimentos.
+      </div>
+    </div>
+
+    <div class="card acc-o fade-in d5">
+      <div class="card-accent"></div>
+      <span class="card-glyph">🔁</span>
+      <div class="card-title">REPL — Modo interactivo</div>
+      <div class="card-body">
+        Ejecuta Python directamente en la terminal para probar código al instante.
+      </div>
+      <pre class="snippet" style="border-left-color:var(--orange-dim)">
+<span class="cm"># Abrir REPL</span>
+$ <span class="fn">python</span>
+
+<span class="op">>>></span> <span class="kw">print</span>(<span class="st">"Hola, mundo"</span>)
+<span class="st">Hola, mundo</span>
+<span class="op">>>></span> <span class="nm">2</span> + <span class="nm">2</span>
+<span class="nm">4</span></pre>
+    </div>
+
+    <div class="card acc-p fade-in d6">
+      <div class="card-accent"></div>
+      <span class="card-glyph">📁</span>
+      <div class="card-title">Estructura de proyecto</div>
+      <div class="card-body">
+        Organiza tu proyecto desde el primer día:
+      </div>
+      <pre class="snippet" style="border-left-color:var(--pink-dim)">
+mi_proyecto/
+├── <span class="st">.venv/</span>          <span class="cm"># entorno virtual</span>
+├── <span class="st">main.py</span>         <span class="cm"># punto de entrada</span>
+├── <span class="st">requirements.txt</span><span class="cm"># dependencias</span>
+├── <span class="st">.gitignore</span>      <span class="cm"># archivos excluidos</span>
+└── <span class="st">README.md</span>       <span class="cm"># documentación</span></pre>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     02 · FUNDAMENTOS DEL LENGUAJE
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">02</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--blue)">// LOS PILARES</div>
+      <div class="sec-title">Fundamentos del lenguaje</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card acc-b fade-in d1">
+      <div class="card-accent"></div>
+      <div class="wide-card-head" style="margin-bottom:8px;">
+        <span class="wide-card-icon">📝</span>
+        <div>
+          <div class="card-title">Variables y asignación</div>
+          <div style="font-size:.75rem;color:var(--muted)">No se declara el tipo — Python lo infiere</div>
+        </div>
+      </div>
+      <pre class="snippet" style="border-left-color:var(--blue-dim)">
+<span class="cm"># Asignación simple</span>
+<span class="bi">nombre</span>   = <span class="st">"Ana"</span>
+<span class="bi">edad</span>     = <span class="nm">28</span>
+<span class="bi">altura</span>   = <span class="nm">1.65</span>
+<span class="bi">activo</span>   = <span class="kw">True</span>
+
+<span class="cm"># Múltiple en una línea</span>
+<span class="bi">x</span>, <span class="bi">y</span>, <span class="bi">z</span> = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+
+<span class="cm"># Intercambio</span>
+<span class="bi">x</span>, <span class="bi">y</span> = <span class="bi">y</span>, <span class="bi">x</span>
+
+<span class="cm"># Convención: snake_case</span>
+<span class="bi">mi_variable</span> = <span class="st">"correcto"</span>
+<span class="bi">MiVariable</span>  = <span class="st">"evitar"</span></pre>
+    </div>
+
+    <div class="card acc-y fade-in d2">
+      <div class="card-accent"></div>
+      <div class="wide-card-head" style="margin-bottom:8px;">
+        <span class="wide-card-icon">🖨️</span>
+        <div>
+          <div class="card-title">Entrada y salida</div>
+          <div style="font-size:.75rem;color:var(--muted)">print() e input()</div>
+        </div>
+      </div>
+      <pre class="snippet" style="border-left-color:var(--yellow-dim)">
+<span class="cm"># Salida básica</span>
+<span class="kw">print</span>(<span class="st">"Hola, mundo"</span>)
+<span class="kw">print</span>(<span class="st">"Valor:"</span>, <span class="nm">42</span>)
+
+<span class="cm"># f-strings (Python 3.6+) ← USAR ESTO</span>
+<span class="bi">nombre</span> = <span class="st">"Carlos"</span>
+<span class="kw">print</span>(<span class="st">f"Hola, {<span class="bi">nombre</span>}!"</span>)
+<span class="kw">print</span>(<span class="st">f"Pi ≈ {<span class="nm">3.14159</span>:.2f}"</span>)
+
+<span class="cm"># Entrada del usuario</span>
+<span class="bi">nombre</span> = <span class="fn">input</span>(<span class="st">"¿Tu nombre? "</span>)
+<span class="bi">edad</span>   = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"¿Tu edad? "</span>))</pre>
+    </div>
+
+    <div class="card acc-c fade-in d3" style="grid-column:1/-1">
+      <div class="card-accent"></div>
+      <div class="card-title" style="margin-bottom:12px;">⚡ Operadores</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <div>
+          <div style="font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-family:'Fira Code',monospace;">ARITMÉTICOS</div>
+          <pre class="snippet" style="border-left-color:var(--cyan-dim);margin-top:0">
+<span class="nm">5</span> <span class="op">+</span>  <span class="nm">3</span>   <span class="cm"># 8  suma</span>
+<span class="nm">5</span> <span class="op">-</span>  <span class="nm">3</span>   <span class="cm"># 2  resta</span>
+<span class="nm">5</span> <span class="op">*</span>  <span class="nm">3</span>   <span class="cm"># 15 multiplicar</span>
+<span class="nm">5</span> <span class="op">/</span>  <span class="nm">3</span>   <span class="cm"># 1.666 división</span>
+<span class="nm">5</span> <span class="op">//</span> <span class="nm">3</span>   <span class="cm"># 1  división entera</span>
+<span class="nm">5</span> <span class="op">%</span>  <span class="nm">3</span>   <span class="cm"># 2  módulo (resto)</span>
+<span class="nm">5</span> <span class="op">**</span> <span class="nm">3</span>   <span class="cm"># 125 potencia</span></pre>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-family:'Fira Code',monospace;">COMPARACIÓN</div>
+          <pre class="snippet" style="border-left-color:var(--cyan-dim);margin-top:0">
+<span class="nm">5</span> <span class="op">==</span> <span class="nm">5</span>   <span class="cm"># True  igual</span>
+<span class="nm">5</span> <span class="op">!=</span> <span class="nm">3</span>   <span class="cm"># True  diferente</span>
+<span class="nm">5</span> <span class="op">></span>  <span class="nm">3</span>   <span class="cm"># True  mayor</span>
+<span class="nm">5</span> <span class="op"><</span>  <span class="nm">3</span>   <span class="cm"># False menor</span>
+<span class="nm">5</span> <span class="op">>=</span> <span class="nm">5</span>   <span class="cm"># True  mayor/igual</span>
+<span class="nm">5</span> <span class="op"><=</span> <span class="nm">4</span>   <span class="cm"># False menor/igual</span></pre>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-family:'Fira Code',monospace;">LÓGICOS</div>
+          <pre class="snippet" style="border-left-color:var(--cyan-dim);margin-top:0">
+<span class="kw">True</span>  <span class="op">and</span> <span class="kw">False</span>  <span class="cm"># False</span>
+<span class="kw">True</span>  <span class="op">or</span>  <span class="kw">False</span>  <span class="cm"># True</span>
+<span class="op">not</span>   <span class="kw">True</span>       <span class="cm"># False</span>
+
+<span class="cm"># Pertenencia</span>
+<span class="nm">3</span> <span class="kw">in</span> [<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>]    <span class="cm"># True</span>
+<span class="bi">x</span> <span class="kw">is</span> <span class="kw">None</span>       <span class="cm"># identidad</span></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     03 · TIPOS DE DATOS
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">03</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--cyan)">// LOS CONTENEDORES</div>
+      <div class="sec-title">Tipos de datos esenciales</div>
+    </div>
+  </div>
+
+  <!-- Tipos primitivos -->
+  <div class="wide-card fade-in d1">
+    <div class="wide-card-head">
+      <span class="wide-card-icon">🔢</span>
+      <div>
+        <div class="wide-card-title">Tipos primitivos</div>
+        <div class="wide-card-sub">Los bloques básicos de información</div>
+      </div>
+    </div>
+    <table class="type-table">
+      <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Descripción</th><th>Función de conversión</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-b">int</span></td><td><code style="color:var(--nm);color:#f78c6c">42, -7, 0</code></td><td>Número entero (sin límite de tamaño)</td><td><code style="color:var(--cyan)">int("42")</code></td></tr>
+        <tr><td><span class="badge b-y">float</span></td><td><code style="color:#f78c6c">3.14, -0.5</code></td><td>Número decimal (punto flotante)</td><td><code style="color:var(--cyan)">float("3.14")</code></td></tr>
+        <tr><td><span class="badge b-g">str</span></td><td><code style="color:#c3e88d">"Hola", 'mundo'</code></td><td>Cadena de texto (inmutable)</td><td><code style="color:var(--cyan)">str(42)</code></td></tr>
+        <tr><td><span class="badge b-c">bool</span></td><td><code style="color:#c792ea">True, False</code></td><td>Valor booleano (subclase de int)</td><td><code style="color:var(--cyan)">bool(0) → False</code></td></tr>
+        <tr><td><span class="badge b-p">None</span></td><td><code style="color:#c792ea">None</code></td><td>Ausencia de valor (null de Python)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cadenas -->
+  <div class="card acc-g fade-in d2" style="margin-top:16px;">
+    <div class="card-accent"></div>
+    <div class="card-title" style="margin-bottom:12px;">🔤 Strings — Métodos más usados</div>
+    <pre class="snippet" style="border-left-color:var(--green-dim)">
+<span class="bi">s</span> = <span class="st">"  Hola, Mundo  "</span>
+
+<span class="bi">s</span>.<span class="fn">upper</span>()          <span class="cm"># "  HOLA, MUNDO  "</span>
+<span class="bi">s</span>.<span class="fn">lower</span>()          <span class="cm"># "  hola, mundo  "</span>
+<span class="bi">s</span>.<span class="fn">strip</span>()          <span class="cm"># "Hola, Mundo"</span>
+<span class="bi">s</span>.<span class="fn">replace</span>(<span class="st">"Mundo"</span>, <span class="st">"Python"</span>) <span class="cm"># "  Hola, Python  "</span>
+<span class="bi">s</span>.<span class="fn">split</span>(<span class="st">","</span>)       <span class="cm"># ["  Hola", " Mundo  "]</span>
+<span class="bi">s</span>.<span class="fn">startswith</span>(<span class="st">"Hola"</span>) <span class="cm"># False (tiene espacios)</span>
+<span class="bi">s</span>.<span class="fn">strip</span>().<span class="fn">startswith</span>(<span class="st">"Hola"</span>) <span class="cm"># True</span>
+<span class="fn">len</span>(<span class="bi">s</span>)             <span class="cm"># 16</span>
+
+<span class="cm"># Slicing</span>
+<span class="bi">s</span> = <span class="st">"Python"</span>
+<span class="bi">s</span>[<span class="nm">0</span>]      <span class="cm"># "P"</span>
+<span class="bi">s</span>[<span class="nm">-1</span>]     <span class="cm"># "n"</span>
+<span class="bi">s</span>[<span class="nm">0</span>:<span class="nm">3</span>]    <span class="cm"># "Pyt"</span>
+<span class="bi">s</span>[::<span class="op">-1</span>]   <span class="cm"># "nohtyP" (invertir)</span></pre>
+  </div>
+
+  <!-- Listas, Tuplas, Dicts, Sets -->
+  <div class="grid-2" style="margin-top:16px;">
+
+    <div class="card acc-b fade-in d3">
+      <div class="card-accent"></div>
+      <div class="card-title">📋 list — Lista (mutable)</div>
+      <div class="card-body">Colección ordenada. Puede contener cualquier tipo. Se modifica.</div>
+      <pre class="snippet" style="border-left-color:var(--blue-dim)">
+<span class="bi">frutas</span> = [<span class="st">"manzana"</span>, <span class="st">"pera"</span>, <span class="st">"uva"</span>]
+
+<span class="bi">frutas</span>.<span class="fn">append</span>(<span class="st">"mango"</span>)  <span class="cm"># agregar al final</span>
+<span class="bi">frutas</span>.<span class="fn">insert</span>(<span class="nm">1</span>, <span class="st">"kiwi"</span>) <span class="cm"># insertar en pos</span>
+<span class="bi">frutas</span>.<span class="fn">remove</span>(<span class="st">"pera"</span>)   <span class="cm"># eliminar por valor</span>
+<span class="bi">frutas</span>.<span class="fn">pop</span>()            <span class="cm"># eliminar último</span>
+<span class="bi">frutas</span>.<span class="fn">sort</span>()           <span class="cm"># ordenar</span>
+<span class="fn">len</span>(<span class="bi">frutas</span>)             <span class="cm"># cantidad</span>
+
+<span class="cm"># List comprehension ← ESENCIAL</span>
+<span class="bi">dobles</span> = [<span class="bi">x</span><span class="op">*</span><span class="nm">2</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>)]
+<span class="cm"># [0, 2, 4, 6, 8]</span></pre>
+    </div>
+
+    <div class="card acc-y fade-in d4">
+      <div class="card-accent"></div>
+      <div class="card-title">🗂️ dict — Diccionario (clave:valor)</div>
+      <div class="card-body">Estructura de datos más usada en Python. Acceso O(1).</div>
+      <pre class="snippet" style="border-left-color:var(--yellow-dim)">
+<span class="bi">persona</span> = {
+    <span class="st">"nombre"</span>: <span class="st">"Ana"</span>,
+    <span class="st">"edad"</span>:   <span class="nm">30</span>,
+    <span class="st">"activa"</span>: <span class="kw">True</span>
+}
+
+<span class="bi">persona</span>[<span class="st">"edad"</span>]          <span class="cm"># 30</span>
+<span class="bi">persona</span>[<span class="st">"ciudad"</span>] = <span class="st">"CDMX"</span> <span class="cm"># agregar</span>
+<span class="bi">persona</span>.<span class="fn">get</span>(<span class="st">"x"</span>, <span class="st">"N/A"</span>)  <span class="cm"># valor por defecto</span>
+<span class="bi">persona</span>.<span class="fn">keys</span>()           <span class="cm"># dict_keys([...])</span>
+<span class="bi">persona</span>.<span class="fn">values</span>()         <span class="cm"># dict_values([...])</span>
+<span class="bi">persona</span>.<span class="fn">items</span>()          <span class="cm"># pares clave-valor</span>
+<span class="kw">del</span> <span class="bi">persona</span>[<span class="st">"activa"</span>]    <span class="cm"># eliminar clave</span></pre>
+    </div>
+
+    <div class="card acc-o fade-in d5">
+      <div class="card-accent"></div>
+      <div class="card-title">📌 tuple — Tupla (inmutable)</div>
+      <div class="card-body">Como lista pero no se puede modificar. Más rápida y segura para datos fijos.</div>
+      <pre class="snippet" style="border-left-color:var(--orange-dim)">
+<span class="bi">coords</span> = (<span class="nm">19.43</span>, <span class="nm">-99.13</span>)  <span class="cm"># lat, lng</span>
+<span class="bi">rgb</span>    = (<span class="nm">255</span>, <span class="nm">165</span>, <span class="nm">0</span>)
+
+<span class="bi">coords</span>[<span class="nm">0</span>]        <span class="cm"># 19.43</span>
+<span class="fn">len</span>(<span class="bi">coords</span>)      <span class="cm"># 2</span>
+
+<span class="cm"># Desempaquetado</span>
+<span class="bi">lat</span>, <span class="bi">lng</span> = <span class="bi">coords</span>
+<span class="kw">print</span>(<span class="bi">lat</span>)        <span class="cm"># 19.43</span></pre>
+    </div>
+
+    <div class="card acc-p fade-in d6">
+      <div class="card-accent"></div>
+      <div class="card-title">🔵 set — Conjunto (único)</div>
+      <div class="card-body">Colección sin duplicados ni orden. Ideal para operaciones de conjuntos.</div>
+      <pre class="snippet" style="border-left-color:var(--pink-dim)">
+<span class="bi">a</span> = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">3</span>, <span class="nm">2</span>}  <span class="cm"># {1, 2, 3}</span>
+<span class="bi">b</span> = {<span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>}
+
+<span class="bi">a</span> <span class="op">|</span> <span class="bi">b</span>   <span class="cm"># unión   {1,2,3,4,5}</span>
+<span class="bi">a</span> <span class="op">&</span> <span class="bi">b</span>   <span class="cm"># intersección {3}</span>
+<span class="bi">a</span> <span class="op">-</span> <span class="bi">b</span>   <span class="cm"># diferencia {1,2}</span>
+<span class="bi">a</span>.<span class="fn">add</span>(<span class="nm">6</span>)         <span class="cm"># agregar</span>
+<span class="bi">a</span>.<span class="fn">discard</span>(<span class="nm">1</span>)     <span class="cm"># eliminar</span></pre>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     04 · CONTROL DE FLUJO
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">04</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--green)">// DECISIONES Y REPETICIÓN</div>
+      <div class="sec-title">Control de flujo</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card acc-g fade-in d1">
+      <div class="card-accent"></div>
+      <div class="card-title">🔀 Condicionales if / elif / else</div>
+      <pre class="snippet" style="border-left-color:var(--green-dim)">
+<span class="bi">nota</span> = <span class="nm">85</span>
+
+<span class="kw">if</span> <span class="bi">nota</span> <span class="op">>=</span> <span class="nm">90</span>:
+    <span class="kw">print</span>(<span class="st">"Excelente"</span>)
+<span class="kw">elif</span> <span class="bi">nota</span> <span class="op">>=</span> <span class="nm">70</span>:
+    <span class="kw">print</span>(<span class="st">"Aprobado"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="st">"Reprobado"</span>)
+
+<span class="cm"># Operador ternario</span>
+<span class="bi">estado</span> = <span class="st">"Activo"</span> <span class="kw">if</span> <span class="bi">nota</span> <span class="op">></span> <span class="nm">70</span> <span class="kw">else</span> <span class="st">"Inactivo"</span>
+
+<span class="cm"># match (Python 3.10+)</span>
+<span class="kw">match</span> <span class="bi">nota</span>:
+    <span class="kw">case</span> <span class="bi">x</span> <span class="kw">if</span> <span class="bi">x</span> <span class="op">>=</span> <span class="nm">90</span>: <span class="kw">print</span>(<span class="st">"A"</span>)
+    <span class="kw">case</span> <span class="bi">x</span> <span class="kw">if</span> <span class="bi">x</span> <span class="op">>=</span> <span class="nm">70</span>: <span class="kw">print</span>(<span class="st">"B"</span>)
+    <span class="kw">case</span> <span class="bi">_</span>: <span class="kw">print</span>(<span class="st">"C"</span>)</pre>
+    </div>
+
+    <div class="card acc-c fade-in d2">
+      <div class="card-accent"></div>
+      <div class="card-title">🔁 Bucle for</div>
+      <pre class="snippet" style="border-left-color:var(--cyan-dim)">
+<span class="cm"># Iterar una lista</span>
+<span class="kw">for</span> <span class="bi">fruta</span> <span class="kw">in</span> [<span class="st">"manzana"</span>, <span class="st">"pera"</span>]:
+    <span class="kw">print</span>(<span class="bi">fruta</span>)
+
+<span class="cm"># range(inicio, fin, paso)</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">0</span>, <span class="nm">10</span>, <span class="nm">2</span>):
+    <span class="kw">print</span>(<span class="bi">i</span>)  <span class="cm"># 0 2 4 6 8</span>
+
+<span class="cm"># enumerate — índice + valor</span>
+<span class="kw">for</span> <span class="bi">i</span>, <span class="bi">v</span> <span class="kw">in</span> <span class="fn">enumerate</span>([<span class="st">"a"</span>,<span class="st">"b"</span>,<span class="st">"c"</span>]):
+    <span class="kw">print</span>(<span class="st">f"{<span class="bi">i</span>}: {<span class="bi">v</span>}"</span>)
+
+<span class="cm"># zip — dos listas en paralelo</span>
+<span class="kw">for</span> <span class="bi">nombre</span>, <span class="bi">edad</span> <span class="kw">in</span> <span class="fn">zip</span>(<span class="bi">nombres</span>, <span class="bi">edades</span>):
+    <span class="kw">print</span>(<span class="st">f"{<span class="bi">nombre</span>} tiene {<span class="bi">edad</span>} años"</span>)
+
+<span class="cm"># Iterar diccionario</span>
+<span class="kw">for</span> <span class="bi">k</span>, <span class="bi">v</span> <span class="kw">in</span> <span class="bi">persona</span>.<span class="fn">items</span>():
+    <span class="kw">print</span>(<span class="st">f"{<span class="bi">k</span>} → {<span class="bi">v</span>}"</span>)</pre>
+    </div>
+
+    <div class="card acc-y fade-in d3">
+      <div class="card-accent"></div>
+      <div class="card-title">🔂 Bucle while</div>
+      <pre class="snippet" style="border-left-color:var(--yellow-dim)">
+<span class="bi">contador</span> = <span class="nm">0</span>
+
+<span class="kw">while</span> <span class="bi">contador</span> <span class="op"><</span> <span class="nm">5</span>:
+    <span class="kw">print</span>(<span class="bi">contador</span>)
+    <span class="bi">contador</span> <span class="op">+=</span> <span class="nm">1</span>
+
+<span class="cm"># break, continue, else</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="bi">entrada</span> = <span class="fn">input</span>(<span class="st">"Escribe 'salir': "</span>)
+    <span class="kw">if</span> <span class="bi">entrada</span> <span class="op">==</span> <span class="st">"salir"</span>:
+        <span class="kw">break</span>         <span class="cm"># salir del bucle</span>
+    <span class="kw">if</span> <span class="bi">entrada</span> <span class="op">==</span> <span class="st">"skip"</span>:
+        <span class="kw">continue</span>      <span class="cm"># saltar iteración</span>
+    <span class="kw">print</span>(<span class="st">"Seguimos..."</span>)</pre>
+    </div>
+
+    <div class="card acc-b fade-in d4">
+      <div class="card-accent"></div>
+      <div class="card-title">🛡️ Manejo de errores — try/except</div>
+      <pre class="snippet" style="border-left-color:var(--blue-dim)">
+<span class="kw">try</span>:
+    <span class="bi">numero</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Escribe un número: "</span>))
+    <span class="bi">resultado</span> = <span class="nm">10</span> <span class="op">/</span> <span class="bi">numero</span>
+    <span class="kw">print</span>(<span class="bi">resultado</span>)
+
+<span class="kw">except</span> <span class="bi">ValueError</span>:
+    <span class="kw">print</span>(<span class="st">"¡Eso no es un número!"</span>)
+
+<span class="kw">except</span> <span class="bi">ZeroDivisionError</span>:
+    <span class="kw">print</span>(<span class="st">"No se puede dividir entre 0"</span>)
+
+<span class="kw">except</span> <span class="bi">Exception</span> <span class="kw">as</span> <span class="bi">e</span>:
+    <span class="kw">print</span>(<span class="st">f"Error inesperado: {<span class="bi">e</span>}"</span>)
+
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="st">"¡Todo salió bien!"</span>)
+
+<span class="kw">finally</span>:
+    <span class="kw">print</span>(<span class="st">"Esto siempre se ejecuta"</span>)</pre>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     05 · FUNCIONES
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">05</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--orange)">// REUTILIZACIÓN DE CÓDIGO</div>
+      <div class="sec-title">Funciones</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card acc-o fade-in d1">
+      <div class="card-accent"></div>
+      <div class="card-title">🧩 Definir y llamar funciones</div>
+      <pre class="snippet" style="border-left-color:var(--orange-dim)">
+<span class="cm"># Función básica</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(<span class="bi">nombre</span>):
+    <span class="st">"""Devuelve un saludo personalizado."""</span>
+    <span class="kw">return</span> <span class="st">f"¡Hola, {<span class="bi">nombre</span>}!"</span>
+
+<span class="fn">saludar</span>(<span class="st">"Carlos"</span>)  <span class="cm"># "¡Hola, Carlos!"</span>
+
+<span class="cm"># Parámetros con valor por defecto</span>
+<span class="kw">def</span> <span class="fn">potencia</span>(<span class="bi">base</span>, <span class="bi">exp</span>=<span class="nm">2</span>):
+    <span class="kw">return</span> <span class="bi">base</span> <span class="op">**</span> <span class="bi">exp</span>
+
+<span class="fn">potencia</span>(<span class="nm">3</span>)     <span class="cm"># 9  (usa exp=2)</span>
+<span class="fn">potencia</span>(<span class="nm">2</span>, <span class="nm">8</span>) <span class="cm"># 256</span></pre>
+    </div>
+
+    <div class="card acc-g fade-in d2">
+      <div class="card-accent"></div>
+      <div class="card-title">🎯 Args, kwargs y múltiples retornos</div>
+      <pre class="snippet" style="border-left-color:var(--green-dim)">
+<span class="cm"># *args — cantidad variable de argumentos</span>
+<span class="kw">def</span> <span class="fn">sumar</span>(<span class="op">*</span><span class="bi">nums</span>):
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="bi">nums</span>)
+
+<span class="fn">sumar</span>(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>)  <span class="cm"># 10</span>
+
+<span class="cm"># **kwargs — argumentos con nombre</span>
+<span class="kw">def</span> <span class="fn">perfil</span>(<span class="op">**</span><span class="bi">datos</span>):
+    <span class="kw">for</span> <span class="bi">k</span>, <span class="bi">v</span> <span class="kw">in</span> <span class="bi">datos</span>.<span class="fn">items</span>():
+        <span class="kw">print</span>(<span class="st">f"{<span class="bi">k</span>}: {<span class="bi">v</span>}"</span>)
+
+<span class="fn">perfil</span>(<span class="bi">nombre</span>=<span class="st">"Ana"</span>, <span class="bi">edad</span>=<span class="nm">30</span>)
+
+<span class="cm"># Múltiples retornos (tupla)</span>
+<span class="kw">def</span> <span class="fn">minmax</span>(<span class="bi">lista</span>):
+    <span class="kw">return</span> <span class="fn">min</span>(<span class="bi">lista</span>), <span class="fn">max</span>(<span class="bi">lista</span>)
+
+<span class="bi">mn</span>, <span class="bi">mx</span> = <span class="fn">minmax</span>([<span class="nm">3</span>,<span class="nm">1</span>,<span class="nm">4</span>,<span class="nm">1</span>,<span class="nm">5</span>])
+<span class="cm"># mn=1, mx=5</span></pre>
+    </div>
+
+    <div class="card acc-p fade-in d3">
+      <div class="card-accent"></div>
+      <div class="card-title">⚡ Funciones lambda</div>
+      <div class="card-body">Funciones anónimas de una línea. Útiles con <code style="color:var(--pink)">map()</code>, <code style="color:var(--pink)">filter()</code>, <code style="color:var(--pink)">sorted()</code>.</div>
+      <pre class="snippet" style="border-left-color:var(--pink-dim)">
+<span class="cm"># lambda argumentos: expresión</span>
+<span class="bi">cuadrado</span> = <span class="kw">lambda</span> <span class="bi">x</span>: <span class="bi">x</span> <span class="op">**</span> <span class="nm">2</span>
+<span class="fn">cuadrado</span>(<span class="nm">5</span>)  <span class="cm"># 25</span>
+
+<span class="cm"># Con map()</span>
+<span class="bi">nums</span> = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>]
+<span class="fn">list</span>(<span class="fn">map</span>(<span class="kw">lambda</span> <span class="bi">x</span>: <span class="bi">x</span><span class="op">*</span><span class="nm">2</span>, <span class="bi">nums</span>))
+<span class="cm"># [2, 4, 6, 8]</span>
+
+<span class="cm"># Con filter()</span>
+<span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> <span class="bi">x</span>: <span class="bi">x</span><span class="op">%</span><span class="nm">2</span><span class="op">==</span><span class="nm">0</span>, <span class="bi">nums</span>))
+<span class="cm"># [2, 4]</span>
+
+<span class="cm"># Ordenar objetos complejos</span>
+<span class="bi">personas</span>.<span class="fn">sort</span>(<span class="bi">key</span>=<span class="kw">lambda</span> <span class="bi">p</span>: <span class="bi">p</span>[<span class="st">"edad"</span>])</pre>
+    </div>
+
+    <div class="card acc-c fade-in d4">
+      <div class="card-accent"></div>
+      <div class="card-title">🏗️ Clases y POO básica</div>
+      <pre class="snippet" style="border-left-color:var(--cyan-dim)">
+<span class="kw">class</span> <span class="bi">Persona</span>:
+    <span class="cm"># Constructor</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>, <span class="bi">nombre</span>, <span class="bi">edad</span>):
+        <span class="bi">self</span>.<span class="bi">nombre</span> = <span class="bi">nombre</span>
+        <span class="bi">self</span>.<span class="bi">edad</span>   = <span class="bi">edad</span>
+
+    <span class="cm"># Método de instancia</span>
+    <span class="kw">def</span> <span class="fn">saludar</span>(<span class="bi">self</span>):
+        <span class="kw">return</span> <span class="st">f"Soy {<span class="bi">self</span>.<span class="bi">nombre</span>}"</span>
+
+    <span class="cm"># Representación</span>
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="bi">self</span>):
+        <span class="kw">return</span> <span class="st">f"Persona({<span class="bi">self</span>.<span class="bi">nombre</span>!r})"</span>
+
+<span class="cm"># Crear instancia</span>
+<span class="bi">ana</span> = <span class="bi">Persona</span>(<span class="st">"Ana"</span>, <span class="nm">30</span>)
+<span class="bi">ana</span>.<span class="fn">saludar</span>()   <span class="cm"># "Soy Ana"</span></pre>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     06 · MÓDULOS Y ARCHIVOS
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">06</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--pink)">// ORGANIZACIÓN Y I/O</div>
+      <div class="sec-title">Módulos, librerías y archivos</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card acc-p fade-in d1">
+      <div class="card-accent"></div>
+      <div class="card-title">📦 Importar módulos</div>
+      <pre class="snippet" style="border-left-color:var(--pink-dim)">
+<span class="cm"># Importar todo el módulo</span>
+<span class="kw">import</span> <span class="bi">math</span>
+<span class="bi">math</span>.<span class="fn">sqrt</span>(<span class="nm">16</span>)    <span class="cm"># 4.0</span>
+<span class="bi">math</span>.<span class="bi">pi</span>           <span class="cm"># 3.14159...</span>
+
+<span class="cm"># Importar función específica</span>
+<span class="kw">from</span> <span class="bi">math</span> <span class="kw">import</span> <span class="bi">sqrt</span>, <span class="bi">pi</span>
+<span class="fn">sqrt</span>(<span class="nm">25</span>)          <span class="cm"># 5.0</span>
+
+<span class="cm"># Alias</span>
+<span class="kw">import</span> <span class="bi">datetime</span> <span class="kw">as</span> <span class="bi">dt</span>
+<span class="bi">hoy</span> = <span class="bi">dt</span>.<span class="bi">date</span>.<span class="fn">today</span>()
+
+<span class="cm"># Tu propio módulo</span>
+<span class="cm"># archivo: utilidades.py</span>
+<span class="kw">from</span> <span class="bi">utilidades</span> <span class="kw">import</span> <span class="bi">mi_funcion</span></pre>
+    </div>
+
+    <div class="card acc-y fade-in d2">
+      <div class="card-accent"></div>
+      <div class="card-title">📄 Leer y escribir archivos</div>
+      <pre class="snippet" style="border-left-color:var(--yellow-dim)">
+<span class="cm"># Escribir (crea o sobreescribe)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"datos.txt"</span>, <span class="st">"w"</span>, <span class="bi">encoding</span>=<span class="st">"utf-8"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">f</span>.<span class="fn">write</span>(<span class="st">"Línea 1\n"</span>)
+    <span class="bi">f</span>.<span class="fn">write</span>(<span class="st">"Línea 2\n"</span>)
+
+<span class="cm"># Leer todo</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"datos.txt"</span>, <span class="st">"r"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">contenido</span> = <span class="bi">f</span>.<span class="fn">read</span>()
+
+<span class="cm"># Leer línea por línea</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"datos.txt"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="kw">for</span> <span class="bi">linea</span> <span class="kw">in</span> <span class="bi">f</span>:
+        <span class="kw">print</span>(<span class="bi">linea</span>.<span class="fn">strip</span>())
+
+<span class="cm"># JSON ← muy común en APIs</span>
+<span class="kw">import</span> <span class="bi">json</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"config.json"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">cfg</span> = <span class="bi">json</span>.<span class="fn">load</span>(<span class="bi">f</span>)</pre>
+    </div>
+
+    <div class="card acc-b fade-in d3" style="grid-column:1/-1">
+      <div class="card-accent"></div>
+      <div class="card-title" style="margin-bottom:14px;">🌟 Librerías esenciales de la comunidad</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--yellow);font-weight:700;font-size:.85rem;margin-bottom:4px;">📊 pandas</div>
+          <div style="font-size:.75rem;color:var(--muted)">Análisis de datos y DataFrames. Indispensable para CSV/Excel.</div>
+        </div>
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--blue);font-weight:700;font-size:.85rem;margin-bottom:4px;">🔢 numpy</div>
+          <div style="font-size:.75rem;color:var(--muted)">Cálculo numérico y arrays multidimensionales de alto rendimiento.</div>
+        </div>
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--orange);font-weight:700;font-size:.85rem;margin-bottom:4px;">📈 matplotlib</div>
+          <div style="font-size:.75rem;color:var(--muted)">Gráficas y visualizaciones. Base de plotly y seaborn.</div>
+        </div>
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--green);font-weight:700;font-size:.85rem;margin-bottom:4px;">🌐 requests</div>
+          <div style="font-size:.75rem;color:var(--muted)">Hacer peticiones HTTP/APIs de forma simple y elegante.</div>
+        </div>
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--cyan);font-weight:700;font-size:.85rem;margin-bottom:4px;">⚡ FastAPI</div>
+          <div style="font-size:.75rem;color:var(--muted)">Crear APIs REST modernas con tipado y auto-documentación.</div>
+        </div>
+        <div style="background:#080b18;border:1px solid var(--border);border-radius:4px;padding:12px;">
+          <div style="color:var(--pink);font-weight:700;font-size:.85rem;margin-bottom:4px;">🤖 openai / anthropic</div>
+          <div style="font-size:.75rem;color:var(--muted)">SDKs para integrar modelos de lenguaje en tus proyectos.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tip tip-g" style="margin-top:16px;">
+    <span class="tip-icon">💡</span>
+    <span>Guarda las dependencias de tu proyecto: <code>pip freeze &gt; requirements.txt</code> — esto permite que otros reproduzcan tu entorno con <code>pip install -r requirements.txt</code></span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     07 · GIT & GITHUB
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header">
+    <div class="sec-num">07</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--pink)">// CONTROL DE VERSIONES</div>
+      <div class="sec-title">Subir tu proyecto a GitHub</div>
+    </div>
+  </div>
+
+  <!-- Paso 0: Configurar Git -->
+  <div class="git-card fade-in d1">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">0</div>
+      <div style="flex:1">
+        <div class="git-title">Instalar y configurar Git (una sola vez)</div>
+        <div class="git-desc">Descarga Git desde <strong style="color:var(--cyan)">git-scm.com</strong>. Luego identifícate:</div>
+        <pre class="git-snippet">
+<span class="gcm"># Configurar identidad global</span>
+<span class="gcmd">git config</span> <span class="gflag">--global</span> user.name  <span class="gstr">"Tu Nombre"</span>
+<span class="gcmd">git config</span> <span class="gflag">--global</span> user.email <span class="gstr">"tu@email.com"</span>
+<span class="gcmd">git config</span> <span class="gflag">--global</span> init.defaultBranch <span class="gstr">main</span>
+
+<span class="gcm"># Verificar configuración</span>
+<span class="gcmd">git config</span> <span class="gflag">--list</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 1: .gitignore -->
+  <div class="git-card fade-in d2">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">1</div>
+      <div style="flex:1">
+        <div class="git-title">Crear .gitignore — no subas archivos innecesarios</div>
+        <div class="git-desc">Crea el archivo <code style="color:var(--cyan)">.gitignore</code> en la raíz de tu proyecto:</div>
+        <pre class="git-snippet">
+<span class="gcm"># Contenido de .gitignore para Python</span>
+<span class="gstr">.venv/</span>
+<span class="gstr">__pycache__/</span>
+<span class="gstr">*.pyc</span>
+<span class="gstr">*.pyo</span>
+<span class="gstr">.env</span>            <span class="gcm"># nunca subas tus API keys</span>
+<span class="gstr">.DS_Store</span>       <span class="gcm"># archivos de macOS</span>
+<span class="gstr">*.sqlite3</span>
+<span class="gstr">dist/</span>
+<span class="gstr">build/</span>
+<span class="gstr">*.egg-info/</span></pre>
+        <div class="tip tip-p" style="margin-top:0">
+          <span class="tip-icon">🔒</span>
+          <span>NUNCA subas contraseñas, tokens o API keys. Usa un archivo <code>.env</code> y agrégalo al <code>.gitignore</code>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 2: Init local -->
+  <div class="git-card fade-in d3">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">2</div>
+      <div style="flex:1">
+        <div class="git-title">Inicializar el repositorio local</div>
+        <div class="git-desc">Dentro de la carpeta de tu proyecto:</div>
+        <pre class="git-snippet">
+<span class="gcm"># Entrar a la carpeta del proyecto</span>
+<span class="gcmd">cd</span> mi_proyecto/
+
+<span class="gcm"># Inicializar repositorio Git</span>
+<span class="gcmd">git init</span>
+
+<span class="gcm"># Ver estado actual de los archivos</span>
+<span class="gcmd">git status</span>
+
+<span class="gcm"># Agregar TODOS los archivos al staging area</span>
+<span class="gcmd">git add</span> <span class="garg">.</span>
+
+<span class="gcm"># Agregar un archivo específico</span>
+<span class="gcmd">git add</span> <span class="garg">main.py</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 3: Primer commit -->
+  <div class="git-card fade-in d4">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">3</div>
+      <div style="flex:1">
+        <div class="git-title">Hacer el primer commit</div>
+        <div class="git-desc">Un commit es una "foto" del estado de tu proyecto con un mensaje descriptivo:</div>
+        <pre class="git-snippet">
+<span class="gcm"># Crear el primer commit</span>
+<span class="gcmd">git commit</span> <span class="gflag">-m</span> <span class="gstr">"feat: primer commit del proyecto"</span>
+
+<span class="gcm"># Ver historial de commits</span>
+<span class="gcmd">git log</span> <span class="gflag">--oneline</span>
+
+<span class="gcm"># Convención de mensajes (Conventional Commits)</span>
+<span class="gcm"># feat:  nueva funcionalidad</span>
+<span class="gcm"># fix:   corrección de error</span>
+<span class="gcm"># docs:  cambios en documentación</span>
+<span class="gcm"># style: formato, sin cambios de lógica</span>
+<span class="gcm"># refactor: restructuración de código</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 4: Crear repo en GitHub -->
+  <div class="git-card fade-in d5">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">4</div>
+      <div style="flex:1">
+        <div class="git-title">Crear el repositorio en GitHub</div>
+        <div class="git-desc">Ve a <strong style="color:var(--cyan)">github.com → New repository</strong>. Pon el mismo nombre de tu proyecto. <strong>NO</strong> inicialices con README (ya tienes commits locales). Copia la URL del repo.</div>
+        <pre class="git-snippet">
+<span class="gcm"># Conectar repo local con GitHub (HTTPS)</span>
+<span class="gcmd">git remote add</span> <span class="garg">origin</span> https://github.com/tuusuario/mi_proyecto.git
+
+<span class="gcm"># Verificar conexión</span>
+<span class="gcmd">git remote</span> <span class="gflag">-v</span>
+
+<span class="gcm"># Alternativa: SSH (más seguro, no pide contraseña)</span>
+<span class="gcmd">git remote add</span> <span class="garg">origin</span> git@github.com:tuusuario/mi_proyecto.git</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paso 5: Push -->
+  <div class="git-card fade-in d6">
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="git-step-num">5</div>
+      <div style="flex:1">
+        <div class="git-title">¡Subir el código! — git push</div>
+        <pre class="git-snippet">
+<span class="gcm"># Primer push (define la rama remota)</span>
+<span class="gcmd">git push</span> <span class="gflag">-u</span> origin <span class="garg">main</span>
+
+<span class="gcm"># Siguientes pushes (más corto)</span>
+<span class="gcmd">git push</span>
+
+<span class="gcm"># Si alguien más modificó el repo, primero:</span>
+<span class="gcmd">git pull</span>
+
+<span class="gcm"># Ver diferencias antes de commit</span>
+<span class="gcmd">git diff</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flujo diario -->
+  <div class="wide-card fade-in d6" style="margin-top:8px;border-color:var(--border2);background:linear-gradient(135deg,#0f1628,#1a1430);">
+    <div class="wide-card-head">
+      <span class="wide-card-icon">🔄</span>
+      <div>
+        <div class="wide-card-title" style="color:var(--white)">Flujo de trabajo diario con Git</div>
+        <div class="wide-card-sub">El ciclo que repetirás constantemente</div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="flow-step" style="border-color:var(--green-dim);color:var(--green)">modificar código</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--yellow-dim);color:var(--yellow)">git add .</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--blue-dim);color:var(--blue)">git commit -m "..."</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--pink-dim);color:var(--pink)">git push</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--cyan-dim);color:var(--cyan)">repetir 🔁</div>
+    </div>
+
+    <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+      <div>
+        <div style="font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-family:'Fira Code',monospace;">RAMAS (BRANCHES)</div>
+        <pre class="git-snippet" style="margin-top:0">
+<span class="gcm"># Crear y cambiar a rama</span>
+<span class="gcmd">git checkout</span> <span class="gflag">-b</span> <span class="garg">nueva-feature</span>
+
+<span class="gcm"># Ver ramas</span>
+<span class="gcmd">git branch</span>
+
+<span class="gcm"># Fusionar rama</span>
+<span class="gcmd">git checkout</span> main
+<span class="gcmd">git merge</span> <span class="garg">nueva-feature</span></pre>
+      </div>
+      <div>
+        <div style="font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-family:'Fira Code',monospace;">COMANDOS ÚTILES</div>
+        <pre class="git-snippet" style="margin-top:0">
+<span class="gcm"># Clonar repo existente</span>
+<span class="gcmd">git clone</span> <span class="garg">&lt;URL&gt;</span>
+
+<span class="gcm"># Deshacer último commit</span>
+<span class="gcmd">git reset</span> <span class="gflag">--soft</span> HEAD~1
+
+<span class="gcm"># Guardar cambios temporales</span>
+<span class="gcmd">git stash</span>
+<span class="gcmd">git stash pop</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip tip-b" style="margin-top:16px;">
+    <span class="tip-icon">🏷️</span>
+    <span>Crea un buen <strong>README.md</strong>: describe qué hace tu proyecto, cómo instalarlo y cómo usarlo. Es lo primero que verán los reclutadores y colaboradores en GitHub.</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ROADMAP FINAL
+══════════════════════════════════════════ -->
+<section>
+  <div class="sec-header" style="margin-top:0">
+    <div class="sec-num">🗺</div>
+    <div class="sec-info">
+      <div class="sec-tag" style="color:var(--yellow)">// ¿Y DESPUÉS?</div>
+      <div class="sec-title">Tu próxima ruta de aprendizaje</div>
+    </div>
+  </div>
+  <div class="roadmap">
+    <div class="rm-node" data-step="SIGUIENTE">
+      <div class="rm-icon">🌐</div>
+      <div class="rm-label">APIs REST</div>
+      <div class="rm-sub">FastAPI · requests · JSON</div>
+    </div>
+    <div class="rm-node" data-step="SIGUIENTE">
+      <div class="rm-icon">📊</div>
+      <div class="rm-label">Data Analysis</div>
+      <div class="rm-sub">pandas · plotly · numpy</div>
+    </div>
+    <div class="rm-node" data-step="SIGUIENTE">
+      <div class="rm-icon">🗄️</div>
+      <div class="rm-label">Bases de datos</div>
+      <div class="rm-sub">SQLite · SQLAlchemy · Firebase</div>
+    </div>
+    <div class="rm-node" data-step="AVANZADO">
+      <div class="rm-icon">🤖</div>
+      <div class="rm-label">IA & LLMs</div>
+      <div class="rm-sub">OpenAI · Anthropic SDK</div>
+    </div>
+    <div class="rm-node" data-step="AVANZADO">
+      <div class="rm-icon">🐳</div>
+      <div class="rm-label">Docker</div>
+      <div class="rm-sub">Contenedores · Deploy</div>
+    </div>
+    <div class="rm-node" data-step="AVANZADO">
+      <div class="rm-icon">☁️</div>
+      <div class="rm-label">Cloud</div>
+      <div class="rm-sub">AWS · GCP · Railway</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>// python.org &nbsp;·&nbsp; git-scm.com &nbsp;·&nbsp; github.com &nbsp;·&nbsp; docs.python.org</p>
+  <p style="margin-top:6px;font-size:9px;">Guía para principiantes · Vincent Bahena · SESESP · 2026</p>
+</footer>
+
+</div><!-- /page -->
+</body>
+</html>
